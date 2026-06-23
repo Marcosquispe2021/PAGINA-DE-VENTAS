@@ -1,0 +1,371 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shaddai Salud - Suplementos naturales para mejorar tu energía, nutrición y bienestar general.">
+    <title>Shaddai Salud | Bienestar Natural</title>
+    
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --primary-color: #2b7a4b; /* Verde Salud */
+            --secondary-color: #a7c957; /* Verde Claro */
+            --accent-color: #f2e8cf; /* Beige Natural */
+            --text-dark: #333333;
+            --text-light: #f4f8f7;
+            --bg-body: #fafaf9;
+            --whatsapp-color: #25D366;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET Y TIPOGRAFÍA --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-body); color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- NAVEGACIÓN --- */
+        header { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto; padding: 15px 20px; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary-color); }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { font-weight: 600; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary-color); }
+        
+        /* Botón Carrito */
+        .cart-btn { background: none; border: none; font-size: 16px; font-weight: bold; cursor: pointer; color: var(--primary-color); display: flex; align-items: center; gap: 5px; }
+        .cart-count { background: var(--secondary-color); color: white; padding: 2px 8px; border-radius: 20px; font-size: 12px; }
+
+        /* --- HERO SECTION --- */
+        .hero { background: linear-gradient(rgba(43, 122, 75, 0.9), rgba(43, 122, 75, 0.7)), url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1920&q=80') center/cover; color: white; text-align: center; padding: 100px 20px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; max-width: 600px; margin-inline: auto; }
+        .btn-main { background-color: var(--secondary-color); color: var(--text-dark); padding: 15px 30px; border-radius: 8px; font-weight: bold; font-size: 1.1rem; display: inline-block; transition: var(--transition); border: none; cursor: pointer; }
+        .btn-main:hover { background-color: white; transform: translateY(-3px); }
+
+        /* --- SECCIONES COMUNES --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; font-size: 2.2rem; color: var(--primary-color); margin-bottom: 40px; }
+
+        /* --- SOBRE NOSOTROS --- */
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: center; }
+        .about-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .about-icon { font-size: 40px; margin-bottom: 15px; }
+
+        /* --- CATÁLOGO DE PRODUCTOS --- */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 378px; object-fit: cover; background-color: #e9ecef; }
+        .product-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-color); }
+        .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 15px; flex-grow: 1; }
+        .product-price { font-size: 1.4rem; font-weight: bold; margin-bottom: 15px; color: var(--text-dark); }
+        .btn-add { background-color: var(--primary-color); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: var(--transition); width: 100%; }
+        .btn-add:hover { background-color: #1e5a36; }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials { background-color: var(--accent-color); padding: 80px 20px; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: auto; }
+        .test-card { background: white; padding: 30px; border-radius: 12px; font-style: italic; position: relative; }
+        .test-author { font-weight: bold; font-style: normal; margin-top: 15px; color: var(--primary-color); display: block; }
+
+        /* --- CONTACTO --- */
+        .contact-container { max-width: 600px; margin: auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; }
+        
+        /* --- CARRITO SIDEBAR --- */
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; opacity: 0; transition: var(--transition); }
+        .cart-sidebar { position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100%; background: white; z-index: 1000; box-shadow: -5px 0 15px rgba(0,0,0,0.1); padding: 20px; display: flex; flex-direction: column; transition: var(--transition); }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 15px; }
+        .close-cart { background: none; border: none; font-size: 24px; cursor: pointer; }
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .cart-item h4 { font-size: 1rem; color: var(--primary-color); }
+        .remove-item { color: red; background: none; border: none; cursor: pointer; font-size: 0.9rem; }
+        .cart-footer { border-top: 1px solid #ddd; padding-top: 20px; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; }
+        .btn-checkout { background-color: var(--whatsapp-color); color: white; text-align: center; display: block; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; width: 100%; font-size: 1.1rem; }
+
+        /* --- WHATSAPP FLOTANTE --- */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background-color: var(--whatsapp-color); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 90; transition: var(--transition); }
+        .wa-float:hover { transform: scale(1.1); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* En móvil ocultamos los links por simplicidad, dejamos logo y carrito */
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Shaddai Salud</a>
+            <nav class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Carrito <span class="cart-count" id="cart-counter">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Bienestar natural con Shaddai</h1>
+        <p>Tu cuerpo necesita nutrientes que muchas veces no obtenemos en el día a día. Cuida tu cuerpo desde adentro hacia afuera con nuestros suplementos.</p>
+        <a href="#catalogo" class="btn-main">Ver Productos</a>
+    </section>
+
+    <section class="section" id="beneficios">
+        <h2 class="section-title">¿Por qué elegir Shaddai? 🌿</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon">🍃</div>
+                <h3>100% Natural</h3>
+                <p>Ingredientes puros extraídos de la naturaleza, sin químicos añadides que dañen tu organismo.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">⚡</div>
+                <h3>Más Energía</h3>
+                <p>Ideal para personas con vida activa o estrés diario que necesitan un impulso de vitalidad.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">💧</div>
+                <h3>Fácil Digestión</h3>
+                <p>Fórmulas diseñadas para una absorción rápida, mejorando tu sistema digestivo e inmunológico.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="catalogo">
+        <h2 class="section-title">Nuestro Catálogo 🛍️</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <img src="https://via.placeholder.com/307x378/e9ecef/2b7a4b?text=Vitamina+Revitalizante" alt="Vitamina Revitalizante" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Vitamina Revitalizante</h3>
+                    <p class="product-desc">Ideal para recuperar la energía diaria y combatir la fatiga. Fortalece tu sistema inmunológico.</p>
+                    <div class="product-price">S/ 45.00</div>
+                    <button class="btn-add" onclick="addToCart('1', 'Vitamina Revitalizante', 45.00)">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/307x378/e9ecef/2b7a4b?text=Suplemento+Natural" alt="Suplemento Natural" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Suplemento Natural</h3>
+                    <p class="product-desc">Diseñado para reducir el estrés, ayudar a relajar el cuerpo y promover un descanso profundo.</p>
+                    <div class="product-price">S/ 55.00</div>
+                    <button class="btn-add" onclick="addToCart('2', 'Suplemento Natural', 55.00)">Agregar al Carrito</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://via.placeholder.com/307x378/e9ecef/2b7a4b?text=Colágeno+Premium" alt="Colágeno Premium" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Colágeno Premium</h3>
+                    <p class="product-desc">Mejora la elasticidad de la piel, fortalece articulaciones y previene el desgaste físico.</p>
+                    <div class="product-price">S/ 80.00</div>
+                    <button class="btn-add" onclick="addToCart('3', 'Colágeno Premium', 80.00)">Agregar al Carrito</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Lo que dicen nuestros clientes ⭐</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                "Desde que tomo las vitaminas Shaddai, mi energía en el trabajo es otra. Ya no llego cansada a casa. ¡Totalmente recomendados!"
+                <span class="test-author">- María F.</span>
+            </div>
+            <div class="test-card">
+                "El suplemento para dormir me cambió la vida. Descanso de maravilla y me despierto con un excelente estado de ánimo."
+                <span class="test-author">- Carlos R.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contacto">
+        <h2 class="section-title">Contáctanos 📞</h2>
+        <div class="contact-container">
+            <form id="contactForm" onsubmit="validarFormulario(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" class="form-control" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">¿En qué podemos ayudarte?</label>
+                    <textarea id="mensaje" class="form-control" rows="4" required placeholder="Escribe tu consulta aquí..."></textarea>
+                </div>
+                <button type="submit" class="btn-main" style="width: 100%;">Enviar Mensaje</button>
+                <p id="form-msg" style="color: var(--primary-color); margin-top: 10px; font-weight: bold; display: none;">¡Mensaje validado correctamente!</p>
+            </form>
+        </div>
+    </section>
+
+    <a href="https://wa.me/51967440490?text=Hola,%20me%20gustaría%20ver%20el%20catálogo%20de%20Shaddai%20Salud" class="wa-float" target="_blank" aria-label="Chat en WhatsApp">
+        💬
+    </a>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <p style="text-align:center; color:#666; margin-top: 20px;">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalText">S/ 0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="enviarPedidoWhatsApp()">Finalizar Compra por WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        // --- ESTADO DEL SISTEMA ---
+        let carrito = [];
+        const numeroWhatsApp = "51967440490"; // Configurado para tu línea de ventas
+
+        // --- FUNCIONES DEL CARRITO ---
+        function addToCart(id, nombre, precio) {
+            // Verificar si ya existe
+            const itemExistente = carrito.find(item => item.id === id);
+            
+            if (itemExistente) {
+                itemExistente.cantidad++;
+            } else {
+                carrito.push({ id, nombre, precio, cantidad: 1 });
+            }
+            
+            actualizarUI();
+            
+            // Feedback visual suave
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "¡Agregado! ✔️";
+            btn.style.backgroundColor = "#1ebd5c";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "var(--primary-color)";
+            }, 1000);
+        }
+
+        function removeFromCart(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            actualizarUI();
+        }
+
+        function actualizarUI() {
+            // Actualizar contador
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            document.getElementById('cart-counter').innerText = totalItems;
+
+            // Actualizar lista en el sidebar
+            const container = document.getElementById('cartItemsContainer');
+            
+            if (carrito.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#666; margin-top: 20px;">Tu carrito está vacío.</p>';
+            } else {
+                container.innerHTML = '';
+                carrito.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <div>
+                            <h4>${item.nombre} (x${item.cantidad})</h4>
+                            <p>S/ ${(item.precio * item.cantidad).toFixed(2)}</p>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart('${item.id}')">Quitar</button>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            // Actualizar Total
+            const totalCosto = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            document.getElementById('cartTotalText').innerText = `S/ ${totalCosto.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const sidebar = document.getElementById('cartSidebar');
+            
+            if (sidebar.style.right === '0px') {
+                sidebar.style.right = '-400px';
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.style.display = 'none', 300);
+            } else {
+                overlay.style.display = 'block';
+                setTimeout(() => {
+                    overlay.style.opacity = '1';
+                    sidebar.style.right = '0px';
+                }, 10);
+            }
+        }
+
+        // --- CHECKOUT HACIA WHATSAPP ---
+        function enviarPedidoWhatsApp() {
+            if (carrito.length === 0) {
+                alert("Agrega al menos un producto al carrito para comprar.");
+                return;
+            }
+
+            let mensaje = "Hola Shaddai Salud 👋, quiero realizar el siguiente pedido:\n\n";
+            let total = 0;
+
+            carrito.forEach(item => {
+                let subtotal = item.precio * item.cantidad;
+                mensaje += `🔸 ${item.cantidad}x ${item.nombre} - S/ ${subtotal.toFixed(2)}\n`;
+                total += subtotal;
+            });
+
+            mensaje += `\n*Total a pagar: S/ ${total.toFixed(2)}*\n\n¿Me indican los pasos para el pago y envío? 📦🚚`;
+            
+            // Codificar el texto para URL
+            const mensajeEncoded = encodeURIComponent(mensaje);
+            const url = `https://wa.me/${numeroWhatsApp}?text=${mensajeEncoded}`;
+            
+            // Abrir WhatsApp en nueva pestaña
+            window.open(url, '_blank');
+        }
+
+        // --- VALIDACIÓN DE FORMULARIO DE CONTACTO ---
+        function validarFormulario(event) {
+            event.preventDefault(); // Evita recargar la página
+            const nombre = document.getElementById('nombre').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            if(nombre.trim() === '' || mensaje.trim() === '') {
+                alert("Por favor, completa todos los campos.");
+                return;
+            }
+
+            // Simulación de éxito
+            const msgExito = document.getElementById('form-msg');
+            msgExito.style.display = 'block';
+            event.target.reset(); // Limpia el formulario
+            
+            setTimeout(() => {
+                msgExito.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
